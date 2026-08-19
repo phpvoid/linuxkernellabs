@@ -11,18 +11,16 @@ MODULE_LICENSE("GPL");
 
 static int kdb_write_address;
 
-static ssize_t hello_kdb_bug_write(struct file *file, const char __user *buf,
-									size_t count, loff_t *ppos)
+static ssize_t hello_kdb_bug_write(struct file *file, const char __user *buf, size_t count, loff_t *ppos)
 {
 	int *p = NULL;
 
-	// dereferencing NULL here simulates a bug for KDB to catch
+	//dereferencing NULL here simulates a bug for KDB to catch
 	*p = 1;
 	return count;
 }
 
-static ssize_t hello_kdb_break_write(struct file *file, const char __user *buf,
-									  size_t count, loff_t *ppos)
+static ssize_t hello_kdb_break_write(struct file *file, const char __user *buf, size_t count, loff_t *ppos)
 {
 	kdb_write_address++;
 	return count;
