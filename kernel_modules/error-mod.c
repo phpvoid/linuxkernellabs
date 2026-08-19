@@ -9,8 +9,6 @@ MODULE_LICENSE("GPL");
 
 static int error_mod_init(void)
 {
-	// original module called printf()/malloc()/free() from libc; the kernel
-	// has no libc, so use printk()/kmalloc()/kfree() instead
 	char *buf = kmalloc(16, GFP_KERNEL);
 
 	if (!buf)

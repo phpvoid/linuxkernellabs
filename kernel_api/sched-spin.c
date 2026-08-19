@@ -8,7 +8,7 @@ MODULE_DESCRIPTION("Sleep in atomic context demo");
 MODULE_AUTHOR("Dasda");
 MODULE_LICENSE("GPL");
 
-// set to 1 to reproduce the "scheduling while atomic" bug
+//set to 1 to reproduce the "scheduling while atomic" bug
 #define ATOMIC_CONTEXT_BUG  0
 
 static DEFINE_SPINLOCK(lock);
@@ -16,8 +16,8 @@ static DEFINE_SPINLOCK(lock);
 static int sched_spin_init(void)
 {
 #if ATOMIC_CONTEXT_BUG
-	// holding a spinlock while calling schedule_timeout() sleeps in atomic
-	// context, which triggers a BUG in the kernel
+	//holding a spinlock while calling schedule_timeout() sleeps in atomic
+	//context, which triggers a BUG in the kernel
 	spin_lock(&lock);
 #endif
 

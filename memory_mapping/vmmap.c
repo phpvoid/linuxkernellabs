@@ -22,7 +22,7 @@ static int vmmap_mmap(struct file *filp, struct vm_area_struct *vma)
 	unsigned long pfn;
 	int ret;
 
-	// vmalloc memory is not physically contiguous - map each page separately
+	//vmalloc memory is not physically contiguous map seperately
 	while (size > 0) {
 		pfn = vmalloc_to_pfn(vma_addr);
 

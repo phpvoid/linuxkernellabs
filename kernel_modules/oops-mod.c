@@ -14,7 +14,7 @@ static int oops_mod_init(void)
 {
 	int *a = (int *)0x00001234;
 
-	// intentionally invalid access - triggers a kernel oops
+	//intentionally invalid access
 #if OP_OOPS == OP_WRITE
 	*a = 3;
 #elif OP_OOPS == OP_READ

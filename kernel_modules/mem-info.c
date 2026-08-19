@@ -13,8 +13,8 @@ static int mem_info_init(void)
 	struct mm_struct *mm = current->mm;
 	struct vm_area_struct *vma;
 
-	// classic vm_next traversal (pre-6.1 kernels); 6.1+ removed vm_next and
-	// mm->mmap in favor of the vma_iterator / maple tree API
+	//classic vm_next traversal 6.1+ removed vm_next and
+	//mm->mmap in favor of the vma_iterator/maple tree
 	for (vma = mm->mmap; vma; vma = vma->vm_next)
 		pr_info("start=%lx end=%lx\n", vma->vm_start, vma->vm_end);
 
